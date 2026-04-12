@@ -11,11 +11,11 @@ class Voucher {
         if (value <= 0)
             throw new InvalidDataException("Voucher value must be positive", String.valueOf(value));
         if (expirationDate == null)
-            throw new InvalidDataException("Expriation date cannot be null", "null");
+            throw new InvalidDataException("Expiration date cannot be null", "null");
 
         this.value = value;
         this.expirationDate = expirationDate;
-        this.active = expirationDate.isBefore(LocalDate.now());
+        this.active = expirationDate.isAfter(LocalDate.now());
     }
 
     boolean validToUse() {

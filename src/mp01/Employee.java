@@ -1,7 +1,7 @@
 package mp01;
 
 class Employee extends Client {
-    private static final float EMPLOYEE_DISCOUNT = 0.7F;
+    private static final float EMPLOYEE_DISCOUNT = 0.5F;
 
     private final String firstName;
     private final String lastName;
