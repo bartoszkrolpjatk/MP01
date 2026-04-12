@@ -6,11 +6,11 @@ class Employee extends Client {
     private final String firstName;
     private final String lastName;
 
-    Employee(String firstName, String lastName, String phoneNumber, String email) {
-        this(firstName, lastName, new ContactDetails(phoneNumber, email));
+    static Employee create(String firstName, String lastName, String phoneNumber, String email) {
+        return new Employee(firstName, lastName, ContactDetails.create(phoneNumber, email));
     }
 
-    Employee(String firstName, String lastName, ContactDetails contactDetails) {
+    private Employee(String firstName, String lastName, ContactDetails contactDetails) {
         super(contactDetails);
         this.firstName = firstName;
         this.lastName = lastName;
@@ -18,7 +18,7 @@ class Employee extends Client {
 
     @Override
     void purchaseTicket(TicketType ticketType) {
-        var ticket = new Ticket(ticketType, EMPLOYEE_DISCOUNT);
+        var ticket = Ticket.create(ticketType, EMPLOYEE_DISCOUNT);
         var ticketPrice = ticket.price();
         validateCanPurchase(ticketPrice);
         chargeAccountAndAddToTickets(ticketPrice, ticket);

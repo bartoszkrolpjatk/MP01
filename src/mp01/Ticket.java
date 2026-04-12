@@ -1,20 +1,23 @@
 package mp01;
 
-class Ticket extends PersistantObject {
+class Ticket extends PersistentObject {
 
     private final TicketType type;
     private final double discount;
     private Employee inspector;
 
-    public Ticket(TicketType type) {
-        this(type, 1);
+    static Ticket create(TicketType type, double discount) {
+        if (discount > 1 || discount < 0)
+            throw new InvalidDataException("Discount can't be negative and greater than 1.", String.valueOf(discount));
+        return new Ticket(type, discount);
     }
 
-    public Ticket(TicketType type, float discount) {
-        super();
-        if (discount > 1 || discount < 0)
-            throw new InvalidDataException("Discount can't be negative and less than 1.", String.valueOf(discount));
+    static Ticket create(TicketType type) {
+        return new Ticket(type, 1);
+    }
 
+    private Ticket(TicketType type, double discount) {
+        super();
         this.type = type;
         this.discount = discount;
     }

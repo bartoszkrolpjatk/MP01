@@ -3,21 +3,24 @@ package mp01;
 import java.util.ArrayList;
 import java.util.List;
 
-class Client extends PersistantObject {
+class Client extends PersistentObject {
 
     private final ContactDetails contactDetails;
     private double balance;
     private final List<Ticket> boughtTickets;
 
-    Client(String phoneNumber, String email) {
-        this(new ContactDetails(phoneNumber, email));
+    static Client create(String phoneNumber, String email) {
+        return new Client(ContactDetails.create(phoneNumber, email));
     }
 
-    Client(ContactDetails contactDetails) {
-        super();
+    static Client create(ContactDetails contactDetails) {
         if (contactDetails == null)
             throw new InvalidDataException("Contact details null!", "null");
+        return new Client(contactDetails);
+    }
 
+    protected Client(ContactDetails contactDetails) {
+        super();
         this.contactDetails = contactDetails;
         this.balance = 0;
         this.boughtTickets = new ArrayList<>();
@@ -39,7 +42,7 @@ class Client extends PersistantObject {
     }
 
     void purchaseTicket(TicketType ticketType) {
-        var ticket = new Ticket(ticketType);
+        var ticket = Ticket.create(ticketType);
         var ticketPrice = ticket.price();
         validateCanPurchase(ticketPrice);
         chargeAccountAndAddToTickets(ticketPrice, ticket);

@@ -6,12 +6,12 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-abstract class PersistantObject implements Serializable {
+abstract class PersistentObject implements Serializable {
     private static long objectCounter;
-    private static final Map<Long, PersistantObject> extent;
+    private static final Map<Long, PersistentObject> extent;
 
     static {
-        Map<Long, PersistantObject> tmp;
+        Map<Long, PersistentObject> tmp;
         try {
             tmp = readExtent();
         } catch (EOFException e) {
@@ -27,7 +27,7 @@ abstract class PersistantObject implements Serializable {
 
     private final long id;
 
-    PersistantObject() {
+    PersistentObject() {
         this.id = objectCounter++;
         extent.put(id, this);
     }

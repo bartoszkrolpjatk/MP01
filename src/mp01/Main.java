@@ -3,15 +3,15 @@ package mp01;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
-//todo: metody fabrykujące żeby można było wykonać walidację przed wywołaniem super
+//todo: przenieść Client do oddzielnego pakietu żeby protected constructor nie był widoczny
 class Main {
     public static void main(String[] args) {
         System.out.println("---Creating clients---");
-        var michael = new Client(new ContactDetails("423543654", "michael.scott@dunder.mifflin.com"));
+        var michael = Client.create(ContactDetails.create("423543654", "michael.scott@dunder.mifflin.com"));
         System.out.println("Michael -client- created");
-        var jim = new Client("987234726", "jim.halpert@dunder.mifflin.com");
+        var jim = Client.create("987234726", "jim.halpert@dunder.mifflin.com");
         System.out.println("Jim -client- created");
-        var kevin = new Employee("Kevin", "Malone", "092012013", "kevin.malone@dunder.mifflin.com");
+        var kevin = Employee.create("Kevin", "Malone", "092012013", "kevin.malone@dunder.mifflin.com");
         System.out.println("Kevin -employee- created");
         System.out.println();
 
@@ -45,7 +45,7 @@ class Main {
         }
 
         try {
-            PersistantObject.writeExtent();
+            PersistentObject.writeExtent();
         } catch (IOException e) {
             System.err.println("Exception while writing to database file! All not saved data has been lost.");
             throw new RuntimeException(e);
