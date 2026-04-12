@@ -22,14 +22,21 @@ public class Employee extends Client {
 
     @Override
     public void purchaseTicket(TicketType ticketType) {
-        var ticket = Ticket.create(ticketType, EMPLOYEE_DISCOUNT);
-        var ticketPrice = ticket.price();
+        var ticketPrice = Ticket.price(ticketType, EMPLOYEE_DISCOUNT);
         validateCanPurchase(ticketPrice);
-        chargeAccountAndAddToTickets(ticketPrice, ticket);
-        ticket.setInspector(this);
+        var ticket = Ticket.create(ticketType, EMPLOYEE_DISCOUNT);
+        chargeAccountAndAddToTickets(ticket.price(), ticket);
     }
 
-    String firstName() {return firstName;}
+    public String firstName() {return firstName;}
 
-    String lastName() {return lastName;}
+    public String lastName() {return lastName;}
+
+    @Override
+    public String toString() {
+        return "Employee{ " +
+                "firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                super.toString() + " }";
+    }
 }

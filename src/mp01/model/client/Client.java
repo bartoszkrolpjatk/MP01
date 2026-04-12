@@ -49,10 +49,10 @@ public class Client extends PersistentObject {
     }
 
     public void purchaseTicket(TicketType ticketType) {
-        var ticket = Ticket.create(ticketType);
-        var ticketPrice = ticket.price();
+        var ticketPrice = Ticket.price(ticketType);
         validateCanPurchase(ticketPrice);
-        chargeAccountAndAddToTickets(ticketPrice, ticket);
+        var ticket = Ticket.create(ticketType);
+        chargeAccountAndAddToTickets(ticket.price(), ticket);
     }
 
     protected void chargeAccountAndAddToTickets(double price, Ticket ticket) {
@@ -68,4 +68,13 @@ public class Client extends PersistentObject {
     ContactDetails contactDetails() {return contactDetails;}
 
     public double balance() {return balance;}
+
+    @Override
+    public String toString() {
+        return "Client{ " +
+                "contactDetails=" + contactDetails +
+                ", balance=" + balance +
+                ", tickets bought counter =" + boughtTickets.size() +
+                " } ";
+    }
 }

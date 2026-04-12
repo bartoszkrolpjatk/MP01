@@ -1,13 +1,11 @@
 package mp01.model;
 
 import mp01.InvalidDataException;
-import mp01.model.client.Employee;
 
 public class Ticket extends PersistentObject {
 
     private final TicketType type;
-    private final double discount;
-    private Employee inspector;
+    private final Double discount;
 
     public static Ticket create(TicketType type, double discount) {
         if (discount > 1 || discount < 0)
@@ -16,20 +14,29 @@ public class Ticket extends PersistentObject {
     }
 
     public static Ticket create(TicketType type) {
-        return new Ticket(type, 1);
+        return new Ticket(type, null);
     }
 
-    private Ticket(TicketType type, double discount) {
+    private Ticket(TicketType type, Double discount) {
         super();
         this.type = type;
         this.discount = discount;
     }
 
     public double price() {
+        var discount = this.discount == null ? 1 : this.discount;
         return getBasePrice(type) * discount;
     }
 
-    private double getBasePrice(TicketType ticketType) {
+    public static double price(TicketType type, double discount) {
+        return getBasePrice(type) * discount;
+    }
+
+    public static double price(TicketType type) {
+        return getBasePrice(type);
+    }
+
+    private static double getBasePrice(TicketType ticketType) {
         return switch (ticketType) {
             case MINUTE_20 -> 3.4;
             case MINUTE_75 -> 4.4;
@@ -40,5 +47,11 @@ public class Ticket extends PersistentObject {
         };
     }
 
-    public void setInspector(Employee inspector) {this.inspector = inspector;}
+    @Override
+    public String toString() {
+        return "Ticket{ " +
+                "type=" + type +
+                ", discount=" + (discount == null ? "no discount" : discount) +
+                " } ";
+    }
 }

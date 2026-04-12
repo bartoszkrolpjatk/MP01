@@ -31,4 +31,12 @@ public class ContactDetails extends PersistentObject {
     void setPhoneNumber(String phoneNumber) {this.phoneNumber = phoneNumber;}
 
     void setEmailAddress(String emailAddress) {this.emailAddress = emailAddress;}
+
+    @Override
+    public String toString() {
+        return "ContactDetails{ " +
+                "phoneNumber='" + phoneNumber + '\'' +
+                ", emailAddress='" + emailAddress + '\'' +
+                " } ";
+    }
 }
