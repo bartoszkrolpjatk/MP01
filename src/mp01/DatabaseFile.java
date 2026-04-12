@@ -6,11 +6,11 @@ import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-class DatabaseFile {
+public class DatabaseFile {
     private static final String NAME = "database";
     private static final Path path = Path.of(NAME);
-    static final ObjectOutputStream OUT;
-    static final ObjectInputStream IN;
+    public static final ObjectOutputStream OUT;
+    public static final ObjectInputStream IN;
 
     static {
         try {

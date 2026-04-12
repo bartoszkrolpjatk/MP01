@@ -1,4 +1,6 @@
-package mp01;
+package mp01.model;
+
+import mp01.DatabaseFile;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -6,7 +8,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-abstract class PersistentObject implements Serializable {
+public abstract class PersistentObject implements Serializable {
     private static long objectCounter;
     private static final Map<Long, PersistentObject> extent;
 
@@ -27,12 +29,12 @@ abstract class PersistentObject implements Serializable {
 
     private final long id;
 
-    PersistentObject() {
+    protected PersistentObject() {
         this.id = objectCounter++;
         extent.put(id, this);
     }
 
-    static void writeExtent() throws IOException {
+    public static void writeExtent() throws IOException {
         DatabaseFile.OUT.writeObject(extent);
     }
 

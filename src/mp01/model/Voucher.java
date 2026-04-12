@@ -1,8 +1,10 @@
-package mp01;
+package mp01.model;
+
+import mp01.InvalidDataException;
 
 import java.time.LocalDate;
 
-class Voucher {
+public class Voucher {
     private final double value;
     private final LocalDate expirationDate;
     private boolean active;
@@ -18,12 +20,12 @@ class Voucher {
         this.active = expirationDate.isAfter(LocalDate.now());
     }
 
-    boolean validToUse() {
+    public boolean validToUse() {
         return active && expirationDate.isAfter(LocalDate.now());
     }
 
-    void setInactive() {
+    public void setInactive() {
         active = false;
     }
-    double value() {return value;}
+    public double value() {return value;}
 }

@@ -1,14 +1,16 @@
-package mp01;
+package mp01.model;
+
+import mp01.InvalidDataException;
 
 import java.util.regex.Pattern;
 
-class ContactDetails extends PersistentObject {
+public class ContactDetails extends PersistentObject {
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^.+@.+$");
 
     private String phoneNumber;
     private String emailAddress;
 
-    static ContactDetails create(String phoneNumber, String emailAddress) {
+    public static ContactDetails create(String phoneNumber, String emailAddress) {
         if (phoneNumber == null || phoneNumber.length() != 9)
             throw new InvalidDataException("Invalid phone number format.", phoneNumber);
         if (emailAddress == null || !EMAIL_PATTERN.matcher(emailAddress).find())

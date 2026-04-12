@@ -1,19 +1,26 @@
-package mp01;
+package mp01.model.client;
+
+import mp01.InvalidDataException;
+import mp01.model.ContactDetails;
+import mp01.model.PersistentObject;
+import mp01.model.Ticket;
+import mp01.model.TicketType;
+import mp01.model.Voucher;
 
 import java.util.ArrayList;
 import java.util.List;
 
-class Client extends PersistentObject {
+public class Client extends PersistentObject {
 
     private final ContactDetails contactDetails;
     private double balance;
     private final List<Ticket> boughtTickets;
 
-    static Client create(String phoneNumber, String email) {
+    public static Client create(String phoneNumber, String email) {
         return new Client(ContactDetails.create(phoneNumber, email));
     }
 
-    static Client create(ContactDetails contactDetails) {
+    public static Client create(ContactDetails contactDetails) {
         if (contactDetails == null)
             throw new InvalidDataException("Contact details null!", "null");
         return new Client(contactDetails);
@@ -26,14 +33,14 @@ class Client extends PersistentObject {
         this.boughtTickets = new ArrayList<>();
     }
 
-    void addFunds(double amount) {
+    public void addFunds(double amount) {
         if (amount <= 0)
             throw new InvalidDataException("Amount to transfer should be positive.", String.valueOf(amount));
 
         balance += amount;
     }
 
-    void addFunds(Voucher voucher) {
+    public void addFunds(Voucher voucher) {
         if (!voucher.validToUse())
             throw new InvalidDataException("Voucher is not valid for use", voucher.toString());
 
@@ -41,7 +48,7 @@ class Client extends PersistentObject {
         voucher.setInactive();
     }
 
-    void purchaseTicket(TicketType ticketType) {
+    public void purchaseTicket(TicketType ticketType) {
         var ticket = Ticket.create(ticketType);
         var ticketPrice = ticket.price();
         validateCanPurchase(ticketPrice);
@@ -60,5 +67,5 @@ class Client extends PersistentObject {
 
     ContactDetails contactDetails() {return contactDetails;}
 
-    double balance() {return balance;}
+    public double balance() {return balance;}
 }

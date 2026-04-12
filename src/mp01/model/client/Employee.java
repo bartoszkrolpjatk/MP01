@@ -1,12 +1,16 @@
-package mp01;
+package mp01.model.client;
 
-class Employee extends Client {
+import mp01.model.ContactDetails;
+import mp01.model.Ticket;
+import mp01.model.TicketType;
+
+public class Employee extends Client {
     private static final float EMPLOYEE_DISCOUNT = 0.5F;
 
     private final String firstName;
     private final String lastName;
 
-    static Employee create(String firstName, String lastName, String phoneNumber, String email) {
+    public static Employee create(String firstName, String lastName, String phoneNumber, String email) {
         return new Employee(firstName, lastName, ContactDetails.create(phoneNumber, email));
     }
 
@@ -17,7 +21,7 @@ class Employee extends Client {
     }
 
     @Override
-    void purchaseTicket(TicketType ticketType) {
+    public void purchaseTicket(TicketType ticketType) {
         var ticket = Ticket.create(ticketType, EMPLOYEE_DISCOUNT);
         var ticketPrice = ticket.price();
         validateCanPurchase(ticketPrice);

@@ -1,18 +1,21 @@
-package mp01;
+package mp01.model;
 
-class Ticket extends PersistentObject {
+import mp01.InvalidDataException;
+import mp01.model.client.Employee;
+
+public class Ticket extends PersistentObject {
 
     private final TicketType type;
     private final double discount;
     private Employee inspector;
 
-    static Ticket create(TicketType type, double discount) {
+    public static Ticket create(TicketType type, double discount) {
         if (discount > 1 || discount < 0)
             throw new InvalidDataException("Discount can't be negative and greater than 1.", String.valueOf(discount));
         return new Ticket(type, discount);
     }
 
-    static Ticket create(TicketType type) {
+    public static Ticket create(TicketType type) {
         return new Ticket(type, 1);
     }
 
@@ -22,7 +25,7 @@ class Ticket extends PersistentObject {
         this.discount = discount;
     }
 
-    double price() {
+    public double price() {
         return getBasePrice(type) * discount;
     }
 
@@ -37,5 +40,5 @@ class Ticket extends PersistentObject {
         };
     }
 
-    void setInspector(Employee inspector) {this.inspector = inspector;}
+    public void setInspector(Employee inspector) {this.inspector = inspector;}
 }

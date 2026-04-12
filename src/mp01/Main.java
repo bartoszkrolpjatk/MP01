@@ -1,9 +1,16 @@
 package mp01;
 
+import mp01.model.client.Client;
+import mp01.model.client.Employee;
+import mp01.model.ContactDetails;
+import mp01.model.PersistentObject;
+import mp01.model.TicketType;
+import mp01.model.Voucher;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
-//todo: przenieść Client do oddzielnego pakietu żeby protected constructor nie był widoczny
+
 class Main {
     public static void main(String[] args) {
         System.out.println("---Creating clients---");

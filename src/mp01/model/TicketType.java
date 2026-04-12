@@ -1,6 +1,6 @@
-package mp01;
+package mp01.model;
 
-enum TicketType {
+public enum TicketType {
     MINUTE_20,
     MINUTE_75,
     DAY_1,
