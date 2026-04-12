@@ -20,8 +20,8 @@ class Employee extends Client {
     void purchaseTicket(TicketType ticketType) {
         var ticket = new Ticket(ticketType, EMPLOYEE_DISCOUNT);
         var ticketPrice = ticket.price();
-        validateCanBuy(ticketPrice);
-        chargeAccount(ticketPrice);
+        validateCanPurchase(ticketPrice);
+        chargeAccountAndAddToTickets(ticketPrice, ticket);
         ticket.setInspector(this);
     }
 

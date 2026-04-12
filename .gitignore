@@ -4,6 +4,7 @@ out/
 !**/src/test/**/out/
 MP01.iml
 .idea/
+database
 
 ### Eclipse ###
 .apt_generated

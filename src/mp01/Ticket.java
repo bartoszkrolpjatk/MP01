@@ -1,6 +1,6 @@
 package mp01;
 
-class Ticket {
+class Ticket extends PersistantObject {
 
     private final TicketType type;
     private final double discount;
@@ -11,6 +11,7 @@ class Ticket {
     }
 
     public Ticket(TicketType type, float discount) {
+        super();
         if (discount > 1 || discount < 0)
             throw new InvalidDataException("Discount can't be negative and less than 1.", String.valueOf(discount));
 

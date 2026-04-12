@@ -1,20 +1,26 @@
 package mp01;
 
-class Client {
+import java.util.ArrayList;
+import java.util.List;
+
+class Client extends PersistantObject {
 
     private final ContactDetails contactDetails;
     private double balance;
+    private final List<Ticket> boughtTickets;
 
     Client(String phoneNumber, String email) {
         this(new ContactDetails(phoneNumber, email));
     }
 
     Client(ContactDetails contactDetails) {
+        super();
         if (contactDetails == null)
             throw new InvalidDataException("Contact details null!", "null");
 
         this.contactDetails = contactDetails;
         this.balance = 0;
+        this.boughtTickets = new ArrayList<>();
     }
 
     void addFunds(double amount) {
@@ -35,15 +41,16 @@ class Client {
     void purchaseTicket(TicketType ticketType) {
         var ticket = new Ticket(ticketType);
         var ticketPrice = ticket.price();
-        validateCanBuy(ticketPrice);
-        chargeAccount(ticketPrice);
+        validateCanPurchase(ticketPrice);
+        chargeAccountAndAddToTickets(ticketPrice, ticket);
     }
 
-    protected void chargeAccount(double price) {
+    protected void chargeAccountAndAddToTickets(double price, Ticket ticket) {
         balance -= price;
+        boughtTickets.add(ticket);
     }
 
-    protected void validateCanBuy(double ticketPrice) {
+    protected void validateCanPurchase(double ticketPrice) {
         if (ticketPrice > balance)
             throw new InvalidDataException("Balance too low to buy ticket!", String.valueOf(balance));
     }

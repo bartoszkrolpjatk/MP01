@@ -1,8 +1,9 @@
 package mp01;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
-
+//todo: metody fabrykujące żeby można było wykonać walidację przed wywołaniem super
 class Main {
     public static void main(String[] args) {
         System.out.println("---Creating clients---");
@@ -41,6 +42,13 @@ class Main {
             kevin.purchaseTicket(TicketType.MINUTE_20);
         } catch (InvalidDataException e) {
             System.out.println("EXCEPTION! " + e.getMessage());
+        }
+
+        try {
+            PersistantObject.writeExtent();
+        } catch (IOException e) {
+            System.err.println("Exception while writing to database file! All not saved data has been lost.");
+            throw new RuntimeException(e);
         }
     }
 }

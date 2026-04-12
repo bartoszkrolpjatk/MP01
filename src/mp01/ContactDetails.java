@@ -2,13 +2,14 @@ package mp01;
 
 import java.util.regex.Pattern;
 
-class ContactDetails {
+class ContactDetails extends PersistantObject {
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^.+@.+$");
 
     private String phoneNumber;
     private String emailAddress;
 
     ContactDetails(String phoneNumber, String emailAddress) {
+        super();
         if (phoneNumber == null || phoneNumber.length() != 9)
             throw new InvalidDataException("Invalid phone number format.", phoneNumber);
         if (emailAddress == null || !EMAIL_PATTERN.matcher(emailAddress).find())
