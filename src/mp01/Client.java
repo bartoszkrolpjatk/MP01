@@ -1,12 +1,8 @@
 package mp01;
 
-import java.util.LinkedList;
-import java.util.List;
-
 class Client {
 
     private final ContactDetails contactDetails;
-    private final List<Ticket> boughtTickets;
     private double balance;
 
     Client(String phoneNumber, String email) {
@@ -18,33 +14,36 @@ class Client {
             throw new InvalidDataException("Contact details null!", "null");
 
         this.contactDetails = contactDetails;
-        this.boughtTickets = new LinkedList<>();
         this.balance = 0;
     }
 
-    int numberOfBoughtTickets() {
-        return boughtTickets.size();
-    }
-
-    void transfer(double amount) {
+    void addFunds(double amount) {
         if (amount <= 0)
             throw new InvalidDataException("Amount to transfer should be positive.", String.valueOf(amount));
 
         balance += amount;
     }
 
-    void buyTicket(Ticket ticket) {
-        var ticketPrice = ticket.calculatePrice();
+    void addFunds(Voucher voucher) {
+        if (!voucher.validToUse())
+            throw new InvalidDataException("Voucher is not valid for use", voucher.toString());
+
+        balance += voucher.value();
+        voucher.setInactive();
+    }
+
+    void purchaseTicket(TicketType ticketType) {
+        var ticket = new Ticket(ticketType);
+        var ticketPrice = ticket.price();
         validateCanBuy(ticketPrice);
-        changeBalanceAndAddTicket(ticket, ticketPrice);
+        chargeAccount(ticketPrice);
     }
 
-    protected void changeBalanceAndAddTicket(Ticket ticket, float price) {
+    protected void chargeAccount(double price) {
         balance -= price;
-        boughtTickets.add(ticket);
     }
 
-    protected void validateCanBuy(float ticketPrice) {
+    protected void validateCanBuy(double ticketPrice) {
         if (ticketPrice > balance)
             throw new InvalidDataException("Balance too low to buy ticket!", String.valueOf(balance));
     }

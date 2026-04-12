@@ -1,10 +1,10 @@
 package mp01;
 
 class Employee extends Client {
+    private static final float EMPLOYEE_DISCOUNT = 0.7F;
 
     private final String firstName;
     private final String lastName;
-    private Float currentDiscount;
 
     Employee(String firstName, String lastName, String phoneNumber, String email) {
         this(firstName, lastName, new ContactDetails(phoneNumber, email));
@@ -17,22 +17,15 @@ class Employee extends Client {
     }
 
     @Override
-    void buyTicket(Ticket ticket) {
-        if (currentDiscount == null) {
-            super.buyTicket(ticket);
-            return;
-        }
-
-        var ticketPrice = ticket.calculatePrice(currentDiscount);
+    void purchaseTicket(TicketType ticketType) {
+        var ticket = new Ticket(ticketType, EMPLOYEE_DISCOUNT);
+        var ticketPrice = ticket.price();
         validateCanBuy(ticketPrice);
-        changeBalanceAndAddTicket(ticket, ticketPrice);
+        chargeAccount(ticketPrice);
+        ticket.setInspector(this);
     }
-
-    void setCurrentDiscount(Float currentDiscount) {this.currentDiscount = currentDiscount;}
 
     String firstName() {return firstName;}
 
     String lastName() {return lastName;}
-
-    Float currentDiscount() {return currentDiscount;}
 }
