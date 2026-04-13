@@ -26,22 +26,22 @@ class Main {
         System.out.println("---Creating clients---");
 
         Client michael = (Client) PersistentObject.findById(2L).orElseGet(() -> {
-            System.out.println("Loading michael from extent");
+            System.out.println("Creating Michael...");
             return Client.create(ContactDetails.create("423543654", "michael.scott@dunder.mifflin.com"));
         });
-        System.out.println("Michael -client- created");
+        System.out.println("Michael -client- loaded");
 
         Client jim = (Client) PersistentObject.findById(4L).orElseGet(() -> {
-            System.out.println("Loading jim from extent");
+            System.out.println("Creating Jim...");
             return Client.create("987234726", "jim.halpert@dunder.mifflin.com");
         });
-        System.out.println("Jim -client- created");
+        System.out.println("Jim -client- loaded");
 
         Employee kevin = (Employee) PersistentObject.findById(6L).orElseGet(() -> {
-            System.out.println("Loading kevin from extent");
+            System.out.println("Creating Kevin...");
             return Employee.create("Kevin", "Malone", "092012013", "kevin.malone@dunder.mifflin.com");
         });
-        System.out.println("Kevin -employee- created");
+        System.out.println("Kevin -employee- loaded");
         System.out.println();
 
         System.out.println("---Add funds to accounts---");
